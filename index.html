@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Locket Clone - Gift</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 1: INTRO (MỞ ĐẦU)                     -->
+        <!-- ============================================== -->
+        <div id="screen-intro" class="screen active">
+            <div class="heart-container" id="enter-btn">
+                <img src="heart.png" alt="Heart" class="glowing-heart">
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 2: GIAO DIỆN CHÍNH (LOCKET FEED)      -->
+        <!-- ============================================== -->
+        <div id="screen-main" class="screen">
+            <!-- Header (Top bar) -->
+            <header class="main-header">
+                <button class="icon-btn">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </button>
+                <button class="dropdown-btn">
+                    Mọi người <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i>
+                </button>
+                <!-- NÚT MỞ TRÌNH PHÁT NHẠC -->
+                <button class="avatar-btn" id="open-player-btn">
+                    <!-- THAY LINK ẢNH AVATAR CỦA BẠN VÀO THUỘC TÍNH src BÊN DƯỚI -->
+                    <img src="img/1 (1).jpg" alt="Avatar">
+                </button>
+            </header>
+
+            <!-- Body (Gallery) - Lưới CSS Grid 3 cột -->
+            <main class="feed-grid">
+                <!-- Các ảnh lấy từ thư mục img -->
+                <div class="grid-item"><img src="img/1 (1).jpg" alt="Photo 1"></div>
+                <div class="grid-item"><img src="img/1 (2).jpg" alt="Photo 2"></div>
+                <div class="grid-item"><img src="img/1 (3).jpg" alt="Photo 3"></div>
+                <div class="grid-item"><img src="img/1 (4).jpg" alt="Photo 4"></div>
+                <div class="grid-item"><img src="img/1 (5).jpg" alt="Photo 5"></div>
+                <div class="grid-item"><img src="img/1 (6).jpg" alt="Photo 6"></div>
+                <div class="grid-item"><img src="img/1 (7).jpg" alt="Photo 7"></div>
+                <div class="grid-item"><img src="img/1 (8).jpg" alt="Photo 8"></div>
+                <div class="grid-item"><img src="img/1 (9).jpg" alt="Photo 9"></div>
+                <div class="grid-item"><img src="img/1 (10).jpg" alt="Photo 10"></div>
+                <div class="grid-item"><img src="img/1 (11).jpg" alt="Photo 11"></div>
+                <div class="grid-item"><img src="img/1 (12).jpg" alt="Photo 12"></div>
+                <div class="grid-item"><img src="img/1 (13).jpg" alt="Photo 13"></div>
+                <div class="grid-item"><img src="img/1 (14).jpg" alt="Photo 14"></div>
+                <div class="grid-item"><img src="img/1 (15).jpg" alt="Photo 15"></div>
+                <div class="grid-item"><img src="img/1 (16).jpg" alt="Photo 16"></div>
+                <div class="grid-item"><img src="img/1 (17).jpg" alt="Photo 17"></div>
+                <div class="grid-item"><img src="img/1 (18).jpg" alt="Photo 18"></div>
+                <div class="grid-item"><img src="img/1 (19).jpg" alt="Photo 19"></div>
+                <div class="grid-item"><img src="img/1 (20).jpg" alt="Photo 20"></div>
+            </main>
+
+            <!-- Footer (Bottom Navigation) -->
+            <nav class="bottom-nav">
+                <button class="nav-icon"><i class="fa-solid fa-calendar-days"></i></button>
+                <button class="capture-btn">
+                    <div class="capture-inner"></div>
+                </button>
+                <button class="nav-icon messages-btn">
+                    <i class="fa-solid fa-comment"></i>
+                    <span class="badge">5+</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 3: TRÌNH PHÁT NHẠC (MUSIC MODAL)      -->
+        <!-- ============================================== -->
+        <div id="screen-player" class="modal">
+            <div class="modal-content">
+                <!-- Header của Player -->
+                <div class="player-header">
+                    <button class="close-btn" id="close-player-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span>Đang phát</span>
+                    <div style="width: 24px;"></div> <!-- Spacer để căn giữa text -->
+                </div>
+
+                <!-- Khu vực Đĩa than -->
+                <div class="vinyl-container">
+                    <div class="vinyl-record" id="vinyl">
+                        <div class="vinyl-hole"></div>
+                        <!-- THAY LINK ẢNH BÀI HÁT MẶC ĐỊNH VÀO ĐÂY -->
+                        <img src="img/1 (2).jpg" id="vinyl-cover" alt="Album Cover">
+                    </div>
+                </div>
+
+                <!-- Thông tin Nhạc -->
+                <div class="music-info">
+                    <h2 id="song-title">Hẹn Gặp Em Dưới Ánh Trăng</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="time-info">
+                            <span>0:00</span>
+                            <span>3:45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls điều khiển -->
+                <div class="controls">
+                    <button class="control-btn" id="prev-song-btn"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="control-btn play-btn"><i class="fa-solid fa-play"></i></button>
+                    <button class="control-btn" id="next-song-btn"><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+
+                <!-- THẺ AUDIO DÙNG ĐỂ PHÁT NHẠC THỰC TẾ -->
+                <audio id="audio-player" src="Hẹn Gặp Em Dưới Ánh Trăng.mp3"></audio>
+
+                <!-- Danh sách phát (Playlist) -->
+                <div class="playlist">
+                    <!-- BÀI HÁT 1 -->
+                    <div class="song-item active" data-src="img/1 (2).jpg" data-title="Hẹn Gặp Em Dưới Ánh Trăng" data-audio="Hẹn Gặp Em Dưới Ánh Trăng.mp3">
+                        <img src="img/1 (2).jpg" class="song-thumb" alt="Thumb">
+                        <span class="song-name">Hẹn Gặp Em Dưới Ánh Trăng</span>
+                    </div>
+
+                    <!-- BÀI HÁT 2 -->
+                    <div class="song-item" data-src="img/1 (3).jpg" data-title="Hoá Ra" data-audio="Hoá Ra.mp3">
+                        <img src="img/1 (3).jpg" class="song-thumb" alt="Thumb">
+                        <span class="song-name">Hoá Ra</span>
+                    </div>
+
+                    <!-- BÀI HÁT 3 -->
+                    <div class="song-item" data-src="img/1 (4).jpg" data-title="Yêu Em Như..." data-audio="Yêu Em Như....mp3">
+                        <img src="img/1 (4).jpg" class="song-thumb" alt="Thumb">
+                        <span class="song-name">Yêu Em Như...</span>
+                    </div>
+
+                    <!-- BÀI HÁT 4 -->
+                    <div class="song-item" data-src="img/1 (5).jpg" data-title="Perfect" data-audio="Perfect.mp3">
+                        <img src="img/1 (5).jpg" class="song-thumb" alt="Thumb">
+                        <span class="song-name">Perfect</span>
+                    </div>
+
+                    <!-- BÀI HÁT 5 -->
+                    <div class="song-item" data-src="img/1 (6).jpg" data-title="Ôm Em Thật Lâu" data-audio="Ôm Em Thật Lâu.mp3">
+                        <img src="img/1 (6).jpg" class="song-thumb" alt="Thumb">
+                        <span class="song-name">Ôm Em Thật Lâu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 4: CHI TIẾT ẢNH (IMAGE MODAL)         -->
+        <!-- ============================================== -->
+        <div id="screen-image-detail" class="modal">
+            <div class="modal-content image-detail-content">
+                <!-- Header -->
+                <div class="detail-header">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="detail-toggle">
+                        <label for="detail-toggle" class="slider round"></label>
+                    </div>
+                    <span class="send-to-text">Gửi đến...</span>
+                    <button class="icon-btn-small" id="download-btn">
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+
+                <!-- Body (Main Image) -->
+                <div class="detail-body">
+                    <img src="" id="detail-main-img" alt="Detail">
+                    <div class="detail-caption">
+                        <span id="detail-caption-text">Love this! ✨</span>
+                    </div>
+
+                    <!-- MOCK DOWNLOAD TOAST NOTIFICATION -->
+                    <div class="mock-toast-notification" id="mock-download-toast">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Đã lưu vào bộ sưu tập</span>
+                    </div>
+
+                    <!-- EMOJI SHOWER CONTAINER -->
+                    <div class="emoji-shower-container" id="emoji-shower-container"></div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="detail-pagination" id="detail-pagination">
+                    <!-- Các chấm được tạo tự động bởi JS -->
+                </div>
+
+                <!-- Footer -->
+                <div class="detail-footer">
+                    <button class="icon-btn-circle" id="close-detail-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button class="send-btn-circle" id="send-plane-btn">
+                        <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                    <button class="avatar-btn-small">
+                        <img src="img/1 (1).jpg" id="next-preview-avatar" alt="Next Preview">
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 5: LỊCH KỶ NIỆM (CALENDAR MODAL)      -->
+        <!-- ============================================== -->
+        <div id="screen-calendar" class="modal">
+            <div class="modal-content calendar-content">
+                <!-- Header -->
+                <div class="modal-header">
+                    <div class="header-spacer"></div>
+                    <h3 class="modal-title">Kỷ niệm</h3>
+                    <button class="icon-btn-circle-small" id="close-calendar-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Body Lịch -->
+                <div class="calendar-body">
+                    <!-- Tháng 4 2026 -->
+                    <div class="month-block">
+                        <h4 class="month-title">Tháng 4 2026</h4>
+                        <div class="weekday-grid">
+                            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                        </div>
+                        <div class="days-grid">
+                            <!-- Tháng 4/2026 bắt đầu vào thứ 4 -> 2 ô trống đầu -->
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell past-day">1</div>
+                            <div class="day-cell past-day">2</div>
+                            <div class="day-cell past-day">3</div>
+                            <div class="day-cell past-day">4</div>
+                            <div class="day-cell past-day">5</div>
+                            <div class="day-cell past-day">6</div>
+                            <div class="day-cell past-day">7</div>
+                            <div class="day-cell past-day">8</div>
+                            <div class="day-cell past-day">9</div>
+                            <div class="day-cell past-day">10</div>
+                            <div class="day-cell past-day">11</div>
+                            <div class="day-cell past-day">12</div>
+                            <div class="day-cell past-day">13</div>
+                            <div class="day-cell past-day">14</div>
+                            <div class="day-cell past-day">15</div>
+                            <div class="day-cell past-day">16</div>
+                            <div class="day-cell past-day">17</div>
+                            <div class="day-cell past-day">18</div>
+                            <div class="day-cell past-day">19</div>
+                            <div class="day-cell past-day">20</div>
+                            <div class="day-cell past-day">21</div>
+                            <div class="day-cell past-day">22</div>
+                            <div class="day-cell past-day">23</div>
+                            <div class="day-cell past-day">24</div>
+                            <div class="day-cell past-day">25</div>
+                            <div class="day-cell past-day">26</div>
+                            <div class="day-cell past-day">27</div>
+                            <div class="day-cell past-day">28</div>
+                            <div class="day-cell past-day">29</div>
+                            <div class="day-cell past-day">30</div>
+                        </div>
+                    </div>
+
+                    <!-- Tháng 5 2026 -->
+                    <div class="month-block">
+                        <h4 class="month-title">Tháng 5 2026</h4>
+                        <div class="weekday-grid">
+                            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                        </div>
+                        <div class="days-grid">
+                            <!-- Tháng 5/2026 bắt đầu vào thứ 6 -> 4 ô trống đầu -->
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell empty"></div>
+                            <div class="day-cell past-day">1</div>
+                            <div class="day-cell past-day">2</div>
+                            <div class="day-cell past-day">3</div>
+                            <div class="day-cell past-day">4</div>
+                            <div class="day-cell past-day">5</div>
+                            <div class="day-cell past-day">6</div>
+                            <div class="day-cell past-day">7</div>
+                            <div class="day-cell past-day">8</div>
+                            <div class="day-cell past-day">9</div>
+                            <div class="day-cell past-day">10</div>
+                            <div class="day-cell past-day">11</div>
+                            <div class="day-cell past-day">12</div>
+                            <div class="day-cell past-day">13</div>
+                            <div class="day-cell past-day">14</div>
+                            <div class="day-cell past-day">15</div>
+                            <div class="day-cell past-day">16</div>
+                            <div class="day-cell past-day">17</div>
+                            <!-- NGÀY QUAN TRỌNG 18/05 ĐẶC BIỆT -->
+                            <div class="day-cell special-day"><i class="fa-solid fa-cake-candles"></i></div>
+                            <!-- CÁC NGÀY TƯƠNG LAI (SAU 18/05) KHÔNG ĐƯỢC HIỂN THỊ ẢNH -->
+                            <div class="day-cell">19</div>
+                            <div class="day-cell">20</div>
+                            <div class="day-cell">21</div>
+                            <div class="day-cell">22</div>
+                            <div class="day-cell">23</div>
+                            <div class="day-cell">24</div>
+                            <div class="day-cell">25</div>
+                            <div class="day-cell">26</div>
+                            <div class="day-cell">27</div>
+                            <div class="day-cell">28</div>
+                            <div class="day-cell">29</div>
+                            <div class="day-cell">30</div>
+                            <div class="day-cell">31</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 6: TIN NHẮN / LỜI CHÚC (MESSAGES MODAL)-->
+        <!-- ============================================== -->
+        <div id="screen-messages" class="modal modal-right">
+            <!-- 6A. DANH SÁCH CHAT (LIST VIEW) -->
+            <div class="modal-content messages-list-view" id="messages-list-view">
+                <div class="modal-header">
+                    <div class="header-spacer"></div>
+                    <h3 class="modal-title">Trò chuyện</h3>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="messages-list-container">
+                    <div class="chat-summary-item" id="open-chat-detail-btn">
+                        <img src="img/1 (1).jpg" class="chat-summary-avatar" alt="Avatar">
+                        <div class="chat-summary-info">
+                            <div class="chat-summary-header">
+                                <span class="chat-summary-name">Bro vuýp</span>
+                                <span class="chat-summary-time">vừa xong</span>
+                            </div>
+                            <p class="chat-summary-last-msg">Bạn có nhiều tin nhắn mới .....</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="messages-footer">
+                    <button class="icon-btn-circle" id="close-messages-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6B. CHI TIẾT CHAT (DETAIL VIEW) -->
+            <div class="modal-content messages-detail-view" id="messages-detail-view">
+                <div class="chat-detail-header">
+                    <button class="icon-btn-circle-small" id="back-to-list-btn">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span class="chat-detail-title">Bro vuýp 😎</span>
+                    <img src="img/1 (1).jpg" class="chat-detail-avatar" alt="Avatar">
+                </div>
+                <div class="chat-bubbles-container" id="chat-bubbles-container">
+                    <!-- Các tin nhắn bong bóng sẽ được JS đánh máy (typewriter effect) lần lượt từng dòng -->
+                    <div class="chat-bubble incoming" data-text="⚠️ THÔNG BÁO ⚠️"></div>
+                    <div class="chat-bubble incoming" data-text="Hôm nay là sinh nhật của bà chị già ! 🎉🎂"></div>
+                    <div class="chat-bubble incoming"
+                        data-text="Chúc chị gái tuổi mới bớt cộc cằn lại, ngày càng xinh đẹp và học hành thật siêu nha! ">
+                    </div>
+                    <div class="chat-bubble incoming"
+                        data-text="Chúc chị sớm ra trường với tấm bằng xịn sò, kiếm được việc làm lương cao để còn bao em trai đi ăn đi cà phê">
+                    </div>
+                    <div class="chat-bubble incoming"
+                        data-text="Nói chung là chúc mừng sinh nhật chị gái! Chúc mọi điều tốt đẹp nhất sẽ đến với chị! ">
+                    </div>
+                    <div class="chat-bubble incoming"
+                        data-text="Sau có giàu thì đừng quên thằng em này nhen! Happy Birthday!!! 🎂💛✨"></div>
+                </div>
+                <div class="chat-input-bar">
+                    <div class="chat-input-wrapper">
+                        <input type="text" placeholder="Gửi tin nhắn..." readonly>
+                        <i class="fa-regular fa-face-smile emoji-icon"></i>
+                    </div>
+                    <button class="chat-send-btn"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MÀN HÌNH 7: BÁNH SINH NHẬT 3D (CAKE MODAL)     -->
+        <!-- ============================================== -->
+        <div id="screen-cake-modal" class="modal cake-modal">
+            <canvas id="cake-particles-canvas" class="cake-canvas"></canvas>
+
+            <div class="modal-header cake-header">
+                <div class="header-spacer"></div>
+                <h3 class="modal-title cake-title">Happy Birthday ✨</h3>
+                <button class="icon-btn-circle-small" id="close-cake-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Khu vực chứa Bánh 3D -->
+            <div class="cake-scene-container" id="cake-scene-container">
+                <div class="cake-3d-wrapper" id="cake-3d-wrapper">
+
+                    <!-- TẦNG 1: TẦNG DƯỚI TO (12 mặt) -->
+                    <!-- Dùng transform: rotateY(calc(var(--i) * 30deg)) translateZ(180px) -->
+                    <div class="cake-tier tier-bottom">
+                        <!-- MẶT NẮP TRÊN VÀ ĐẾ DƯỚI CHỨA HÌNH ẢNH -->
+                        <div class="tier-top-lid"><img src="img/1 (15).jpg" alt="Lid Photo"></div>
+                        <div class="tier-bottom-lid"><img src="img/1 (16).jpg" alt="Base Photo"></div>
+                        <!-- CÁC MẶT XUNG QUANH CHỨA ẢNH -->
+                        <div class="cake-panel" style="--i: 0;"><img src="img/1 (1).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 1;"><img src="img/1 (2).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 2;"><img src="img/1 (3).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 3;"><img src="img/1 (4).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 4;"><img src="img/1 (5).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 5;"><img src="img/1 (6).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 6;"><img src="img/1 (7).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 7;"><img src="img/1 (8).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 8;"><img src="img/1 (9).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 9;"><img src="img/1 (10).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 10;"><img src="img/1 (11).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 11;"><img src="img/1 (12).jpg" alt="Cake Face"></div>
+                    </div>
+
+                    <!-- TẦNG 2: TẦNG TRÊN NHỎ (12 mặt) -->
+                    <!-- Dùng transform: rotateY(calc(var(--i) * 30deg)) translateZ(120px) -->
+                    <div class="cake-tier tier-top">
+                        <!-- MẶT NẮP TRÊN VÀ ĐẾ DƯỚI CHỨA HÌNH ẢNH -->
+                        <div class="tier-top-lid"><img src="img/1 (17).jpg" alt="Lid Photo"></div>
+                        <div class="tier-bottom-lid"><img src="img/1 (18).jpg" alt="Base Photo"></div>
+                        <!-- CÁC MẶT XUNG QUANH CHỨA ẢNH -->
+                        <div class="cake-panel" style="--i: 0;"><img src="img/1 (13).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 1;"><img src="img/1 (14).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 2;"><img src="img/1 (15).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 3;"><img src="img/1 (16).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 4;"><img src="img/1 (17).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 5;"><img src="img/1 (18).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 6;"><img src="img/1 (19).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 7;"><img src="img/1 (20).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 8;"><img src="img/1 (1).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 9;"><img src="img/1 (2).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 10;"><img src="img/1 (3).jpg" alt="Cake Face"></div>
+                        <div class="cake-panel" style="--i: 11;"><img src="img/1 (4).jpg" alt="Cake Face"></div>
+
+                        <!-- CÂY NẾN & NGỌN LỬA TRÊN ĐỈNH BÁNH -->
+                        <div class="candle-element">
+                            <div class="candle-stick"></div>
+                            <div class="candle-flame"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="cake-footer-tip">
+                <span>👈 Vuốt để xoay bánh 3D 👉</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
